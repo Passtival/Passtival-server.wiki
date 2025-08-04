@@ -55,8 +55,6 @@ jobs:
 
 - **`name`** workflow의 이름
 
-![image.png](https://www.notion.so/image/attachment%3Aed7f2ad4-c6d8-4af1-934b-2ee2b7d4d74f%3Aimage.png?table=block&id=245cfc97-4b23-808f-9491-d1b70703166c&spaceId=e48bc152-3d6f-4c41-9f8a-890a2eb7d7f5&width=2000&userId=10ad872b-594c-811a-8235-00025ff05797&cache=v2)
-
 - **`on`** 이벤트 : 실행되는 시점을 설정, main이라는 브랜치에 push 될 때 아래 Workflow를 실행.
 - **`jobs`** : 하나의 Workflow는 1개 이상의 Job으로 구성된다. 여러 Job은 기본적으로 병렬적으로 수행.
 - **`My-Deploy-Job`** : Job 이름( 사용자 지정 )
