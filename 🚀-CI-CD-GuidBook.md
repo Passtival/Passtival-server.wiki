@@ -62,3 +62,41 @@ jobs:
 - **`steps`** : 특정 작업을 수행하는 가장 작은 단위, Job은 여러 Step들로 구성
 - **`name`** : steps 이름
 - **`run`** : linux 명령어
+
+```yaml
+name: deploy.yml
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+  My-Deploy-Job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Hello World 찍기
+        run: echo "Hello World"
+
+      - name: 여러 명령어 문장 작성하기
+        run: |
+          echo "Good"
+          echo "Morning"
+
+      - name: GitHub Actions 자체에 저장되어 있는 변수 사용해보기
+        run: |
+          echo $GITHUB_SHA
+          echo $GITHUB_REPOSITORY
+
+      - name: 아무한테 노출이 되면 안되는 값
+        run: |
+          echo ${{ secrets.MY_NAME }}
+          echo ${{ secrets.MY_HOBBY }}
+
+```
+
+- **`GITHUB_SHA`:** 커밋 고유 키
+- **`GITHUB_REPOSITORY`:** 레포지토리명
+- **`secrets.MY_HOBBY` `ecrets.MY_NAME`:** Github Actions **`Secret`** 사용하면 ***로 출력
+
+---
